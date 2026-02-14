@@ -1,14 +1,27 @@
-# F Train Times - Carroll St to Manhattan
+# NYC Subway Train Times
 
-Real-time departure times for NYC subway trains from any station.
+Real-time departure times for NYC subway trains from any station, available as both a web API and native iOS app.
 
 ## Features
 
+### Web API (Cloudflare Workers)
 - Shows the next 3 trains departing from a station
 - Displays minutes until departure
 - Supports all NYC subway lines
 - Returns plain text output (perfect for voice assistants)
 - Auto-refreshes every 30 seconds (via cache-control)
+- Interactive /builder UI for generating custom URLs
+- 391 NYC subway stations with smart multi-platform routing
+
+### iOS App (SwiftUI)
+- 🎤 **"Hey Siri, Trains"** - Voice-activated train times
+- 🗺️ **Location-based** - Automatically finds nearest station
+- 📱 **Native iOS** - Built with SwiftUI and App Intents
+- 🚇 **391 Stations** - Complete NYC subway coverage
+- 🧭 **Smart Routing** - Handles multi-platform stations
+- 🔄 **Real-time** - Live MTA GTFS data
+
+[See iOS app documentation →](iOS/README.md)
 
 ## Query Parameters
 
@@ -116,11 +129,21 @@ This will start a local server at `http://localhost:8787`
 
 ## Technical Details
 
+### Backend (Cloudflare Workers)
 - Uses MTA's GTFS-realtime API for all subway lines
 - Parses protobuf data using gtfs-realtime-bindings
-- Contains 117 NYC subway stations with static data
+- Contains 391 NYC subway stations with coordinates
+- Smart multi-platform routing (e.g., Jay St has separate R and ACF platforms)
 - Updates in real-time based on MTA feed
 - Builder UI uses native HTML5 datalist for autocomplete (no frameworks)
+
+### iOS App
+- Built with SwiftUI (iOS 16+)
+- App Intents framework for Siri integration
+- CoreLocation for finding nearest stations
+- Async/await for API calls and location services
+- All 391 stations embedded with lat/lon coordinates
+- Haversine distance calculation for nearest station
 
 ## Notes
 

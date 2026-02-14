@@ -41,6 +41,8 @@ for (let i = 1; i < lines.length; i++) {
   const stopName = fields[5];
   const borough = fields[6];
   const routes = fields[7].split(' ').filter(r => r);
+  const latitude = parseFloat(fields[9]) || 0;
+  const longitude = parseFloat(fields[10]) || 0;
   const northLabel = fields[11] || '';
   const southLabel = fields[12] || '';
 
@@ -58,9 +60,24 @@ for (let i = 1; i < lines.length; i++) {
       borough,
       trains: new Set(),
       platformMap: {},
+      latitude: 0,
+      longitude: 0,
       northLabel,
       southLabel
     };
+  }
+
+  // Update coordinates (use average if multiple platforms)
+  if (latitude && longitude) {
+    if (stations[key].latitude === 0) {
+      stations[key].latitude = latitude;
+      stations[key].longitude = longitude;
+    } else {
+      // Average the coordinates for multi-platform stations
+      const count = Object.keys(stations[key].platformMap).length + 1;
+      stations[key].latitude = ((stations[key].latitude * (count - 1)) + latitude) / count;
+      stations[key].longitude = ((stations[key].longitude * (count - 1)) + longitude) / count;
+    }
   }
 
   // Map each train to its platform
@@ -86,6 +103,8 @@ const stationsArray = Object.values(stations).map(data => {
     borough: data.borough,
     trains: Array.from(data.trains).sort(),
     platformMap: data.platformMap,
+    latitude: data.latitude,
+    longitude: data.longitude,
     northLabel: data.northLabel,
     southLabel: data.southLabel
   };
