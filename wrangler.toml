@@ -1,0 +1,7 @@
+name = "f-train-times"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# Workers can be deployed to multiple environments
+# Uncomment to specify a route pattern if you want to deploy to a custom domain
+# route = "train.example.com/*"

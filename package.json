@@ -1,0 +1,15 @@
+{
+  "name": "f-train-times",
+  "version": "1.0.0",
+  "description": "Get next F train times from Carroll St to Manhattan",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node index.js",
+    "build": "node build-worker.js"
+  },
+  "dependencies": {
+    "gtfs-realtime-bindings": "^1.1.1"
+  }
+}
