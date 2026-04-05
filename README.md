@@ -2,6 +2,12 @@
 
 Real-time departure times for NYC subway trains from any station, available as both a web API and native iOS app.
 
+## Screenshots
+
+| URL Builder | Siri Shortcut |
+|:-----------:|:-------------:|
+| ![Train Times Builder](screenshots/Train%20Times%20Builder.png) | ![Train Times Shortcut](screenshots/Train%20Times%20Shortcut.png) |
+
 ## Features
 
 ### Web API (Cloudflare Workers)
