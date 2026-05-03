@@ -8,15 +8,17 @@ const FEED_MAP = {
   'J': 'jz', 'Z': 'jz',
   'L': 'l',
   'N': 'nqrw', 'Q': 'nqrw', 'R': 'nqrw', 'W': 'nqrw',
-  '1': '1234567', '2': '1234567', '3': '1234567',
-  '4': '1234567', '5': '1234567', '6': '1234567', '7': '1234567',
+  '1': '', '2': '', '3': '',
+  '4': '', '5': '', '6': '', '7': '',
   'S': 'si'
 };
 
 function getFeedUrl(trains) {
   const firstTrain = trains[0];
   const feedName = FEED_MAP[firstTrain] || 'bdfm';
-  return `https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-${feedName}`;
+  return feedName
+    ? `https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-${feedName}`
+    : `https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs`;
 }
 
 async function getTrainTimes(stationId, trains, direction) {

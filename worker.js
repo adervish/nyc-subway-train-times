@@ -8,8 +8,8 @@ const FEED_MAP = {
   'J': 'jz', 'Z': 'jz',
   'L': 'l',
   'N': 'nqrw', 'Q': 'nqrw', 'R': 'nqrw', 'W': 'nqrw',
-  '1': '1234567', '2': '1234567', '3': '1234567',
-  '4': '1234567', '5': '1234567', '6': '1234567', '7': '1234567',
+  '1': '', '2': '', '3': '',
+  '4': '', '5': '', '6': '', '7': '',
   'S': 'si'
 };
 
@@ -20,14 +20,16 @@ function getRequiredFeeds(trains) {
   // Get unique feeds needed for the requested trains
   const feeds = new Set();
   trains.forEach(train => {
-    const feedName = FEED_MAP[train] || 'bdfm';
+    const feedName = FEED_MAP[train] ?? 'bdfm';
     feeds.add(feedName);
   });
   return Array.from(feeds);
 }
 
 async function fetchFeed(feedName) {
-  const feedUrl = `https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-${feedName}`;
+  const feedUrl = feedName
+    ? `https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-${feedName}`
+    : `https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs`;
   const response = await fetch(feedUrl);
 
   if (!response.ok) {
@@ -221,8 +223,8 @@ export default {
     try {
       const url = new URL(request.url);
 
-      // Check if this is the builder route
-      if (url.pathname === '/builder') {
+      // Check if this is the builder route (or root with no params)
+      if (url.pathname === '/builder' || (url.pathname === '/' && !url.search)) {
         return new Response(generateBuilderHTML(), {
           headers: {
             'content-type': 'text/html;charset=UTF-8',
